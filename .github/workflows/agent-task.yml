@@ -27,7 +27,7 @@ jobs:
       - name: Préparer la demande
         run: |
           {
-            echo "Résume ces commits des sept derniers jours."
+            echo "Résume ces commits des sept derniers jours. Termine par VERDICT: RAS ou VERDICT: A-EXAMINER."
             echo
             git log --since='7 days ago' --stat --format='%h %s'
           } > "$RUNNER_TEMP/demande.txt"
