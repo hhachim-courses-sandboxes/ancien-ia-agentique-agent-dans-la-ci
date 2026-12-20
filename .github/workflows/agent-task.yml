@@ -33,4 +33,5 @@ jobs:
             --agent rapporteur --model "$MODELE" --no-ask-user > "$RUNNER_TEMP/rapport.md"
       - name: Contrôler, puis publier
         run: |
+          ./scripts/controler-rapport.sh "$RUNNER_TEMP/rapport.md"
           cat "$RUNNER_TEMP/rapport.md" >> "$GITHUB_STEP_SUMMARY"
