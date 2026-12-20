@@ -1,0 +1,14 @@
+name: Essai Copilot
+on: workflow_dispatch
+permissions:
+  contents: read
+  copilot-requests: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: npm install --silent --global @github/copilot@1.0.128
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: copilot -p "Réponds uniquement par le mot OK." --no-ask-user --silent --no-auto-update --disable-builtin-mcps
