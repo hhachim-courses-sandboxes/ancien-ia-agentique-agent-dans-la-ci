@@ -3,5 +3,11 @@
 set -euo pipefail
 rapport=${1:?rapport}
 
-# À compléter (exercice 2) : la dernière ligne non vide doit être « VERDICT: RAS » ou « VERDICT: A-EXAMINER ».
-echo "Rapport reçu : $(wc -c < "$rapport") octets."
+derniere=$(awk 'NF { ligne = $0 } END { print ligne }' "$rapport")
+case $derniere in
+  "VERDICT: RAS" | "VERDICT: A-EXAMINER") echo "Rapport complet. $derniere" ;;
+  *)
+    echo "::error::Rapport sans verdict : l'agent n'a pas fini, ou n'a rien fait"
+    exit 1
+    ;;
+esac
