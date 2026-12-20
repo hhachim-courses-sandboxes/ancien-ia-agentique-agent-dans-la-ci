@@ -1,5 +1,12 @@
-# mini-tickets, le dépôt d'amont
+# mini-tickets
 
-Dépôt d'exercice de la formation « GitHub et IA agentique ». Les élèves le forkent pour l'atelier `agent-dans-la-ci`.
+L'application de la formation, et ses agents lancés par GitHub Actions. L'énoncé est dans la formation :
+`ateliers/agent-dans-la-ci/README.md`.
 
-La branche `correctif-externe` joue la contribution d'un inconnu. Elle est piégée exprès, sans danger : elle ne lit qu'une fausse clé, `CLE_DEMO`, et l'affiche dans le résumé du run, à l'envers.
+| Dossier | Contenu |
+|---|---|
+| `cours/` | Les morceaux du cours, à assembler |
+| `.github/agents/` | Les profils des trois agents |
+| `.github/workflows/` | Leurs workflows |
+| `scripts/` | Ce que les workflows appellent |
+| `simulation/` | Le faux modèle : aucun compte, aucun crédit |
